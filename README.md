@@ -112,9 +112,10 @@ npm run dev -w client
 client/
   src/
     components/    Shared forms, record table, and status component
-    config/        Resource fields and navigation definitions
+    config/        Page-resource aggregation and navigation
     lib/           Shared format helpers
-    pages/         Dashboard, Employees, Departments, Positions,
+    pages/         Each page and its page-specific fields/table columns
+                   Dashboard, Employees, Departments, Positions,
                    Attendance, Leaves, Performance, Reports, Settings
   vite.config.js   React plugin and local API proxy
 database/

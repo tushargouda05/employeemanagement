@@ -12,6 +12,7 @@ import LeavesPage from './pages/LeavesPage.jsx';
 import PerformancePage from './pages/PerformancePage.jsx';
 import ReportsPage from './pages/ReportsPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
+import AlertDialog from './components/AlertDialog.jsx';
 
 const API = import.meta.env.VITE_API_URL || '/api';
 const pageComponents = {
@@ -41,9 +42,14 @@ export default function App() {
   const [lookups, setLookups] = useState(emptyLookups);
   const [filters, setFilters] = useState({ query: '', status: '', dept: '' });
   const [toast, setToast] = useState(null);
+  const [alertMessage, setAlertMessage] = useState('');
   const [sidebar, setSidebar] = useState(false);
 
   const notify = (message, type = 'success') => {
+    if (type === 'error') {
+      setAlertMessage(message);
+      return;
+    }
     setToast({ message, type });
     window.setTimeout(() => setToast(null), 3600);
   };
@@ -157,8 +163,9 @@ export default function App() {
     </aside>
     {sidebar && <button className="mobile-scrim" aria-label="Close menu" onClick={() => setSidebar(false)} />}
     <main className="main"><header className="topbar"><button className="icon-btn menu-btn" onClick={() => setSidebar(true)}><Menu size={19} /></button><div className="crumb">Workspace <span>/</span> <b>{selected[0]}</b></div><div className="top-actions"><span className="today">Sunday, November 29, 2026</span><button className="icon-btn" title="Notifications" onClick={() => notify('You’re all caught up.', 'info')}><Activity size={18} /><i /></button><div className="top-avatar">AS</div></div></header>
-      <div className="content">{ActivePage && <ActivePage dash={dash} report={report} reportError={reportError} recordsLoading={recordsLoading} recordsError={recordsError} health={health} healthError={healthError} onRefresh={refreshPage} setPage={setPage} rows={data} lookups={lookups} filters={filters} onFiltersChange={changeFilters} onCreate={saveRecord} onDelete={deleteRecord} />}</div>
+      <div className="content">{ActivePage && <ActivePage dash={dash} report={report} reportError={reportError} recordsLoading={recordsLoading} recordsError={recordsError} health={health} healthError={healthError} onRefresh={refreshPage} setPage={setPage} rows={data} lookups={lookups} filters={filters} onFiltersChange={changeFilters} onCreate={saveRecord} onDelete={deleteRecord} onError={(message) => notify(message, 'error')} />}</div>
     </main>
     {toast && <div className={`toast ${toast.type}`}><span>{toast.type === 'success' ? <Check size={17} /> : <CircleAlert size={17} />}</span>{toast.message}<button onClick={() => setToast(null)}><X size={15} /></button></div>}
+    <AlertDialog message={alertMessage} onClose={() => setAlertMessage('')} />
   </div>;
 }

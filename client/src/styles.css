@@ -1769,3 +1769,11 @@ td strong {
         justify-content: center
     }
 }
+
+.alert-backdrop{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:#18223375;backdrop-filter:blur(2px)}
+.alert-dialog{position:relative;width:min(390px,100%);padding:27px 24px 22px;border:1px solid #e4e8ef;border-radius:14px;background:#fff;box-shadow:0 20px 70px #15243d38;text-align:center}
+.alert-close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#7b8799}
+.alert-icon{display:grid;place-items:center;width:43px;height:43px;margin:0 auto 13px;border-radius:50%;background:#fcebed;color:#b84f5a}
+.alert-dialog h2{margin:0 0 8px;color:#26374b;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px}
+.alert-dialog p{margin:0 0 19px;color:#66758a;font-size:12px;line-height:1.6}
+.alert-dialog>.primary-btn{min-width:88px}

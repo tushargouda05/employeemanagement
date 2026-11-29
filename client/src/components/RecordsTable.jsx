@@ -1,23 +1,11 @@
 import { Pencil, Search, Star, Trash2 } from 'lucide-react';
 import Status from './Status.jsx';
-import { resources } from '../config/resources.js';
 import { money, shortDate } from '../lib/format.js';
 
-const columnsByPage = {
-  employees: [['Employee', 'person'], ['Department', 'dept_name'], ['Position', 'position_title'], ['Hire date', 'hire_date'], ['Salary', 'current_salary'], ['Status', 'status']],
-  departments: [['Department', 'dept_name'], ['Location', 'location'], ['Head of department', 'hod_name']],
-  positions: [['Job title', 'title'], ['Level', 'job_level'], ['Minimum salary', 'min_salary'], ['Maximum salary', 'max_salary']],
-  attendance: [['Employee', 'full_name'], ['Work date', 'work_date'], ['Check in', 'check_in'], ['Check out', 'check_out'], ['Status', 'status']],
-  leaves: [['Employee', 'full_name'], ['Type', 'leave_type'], ['Start date', 'start_date'], ['End date', 'end_date'], ['Approval', 'approval_status']],
-  reviews: [['Employee', 'employee_name'], ['Reviewer', 'reviewer_name'], ['Review date', 'review_date'], ['Rating', 'rating'], ['Comments', 'comments']]
-};
-const nameByPage = { employees: 'full_name', departments: 'dept_name', positions: 'title', attendance: 'full_name', leaves: 'full_name', reviews: 'employee_name' };
-
-export default function RecordsTable({ page, rows, onEdit, onDelete, onAdd }) {
-  const columns = columnsByPage[page];
-  const nameKey = nameByPage[page];
+export default function RecordsTable({ page, resource, rows, onEdit, onDelete, onAdd }) {
+  const { columns, key: rowKey, nameKey } = resource;
   return <div className="panel table-panel"><div className="table-wrap"><table><thead><tr>{columns.map(([label, key]) => <th key={key}>{label}</th>)}<th className="actions-head">ACTIONS</th></tr></thead><tbody>
-    {rows.map((row, i) => <tr key={`${page}-${row[resources[page].key] ?? 'row'}-${i}`}>{columns.map(([, key]) => <td key={key}>
+    {rows.map((row, i) => <tr key={`${page}-${row[rowKey] ?? 'row'}-${i}`}>{columns.map(([, key]) => <td key={key}>
       {key === 'person' ? <div className="person-cell"><span className={`person-avatar avatar-${i % 6}`}>{row[nameKey]?.split(' ').map(x => x[0]).slice(0, 2).join('')}</span><span><strong>{row[nameKey]}</strong><small>{row.emp_code} · {row.email}</small></span></div>
         : ['current_salary', 'min_salary', 'max_salary'].includes(key) ? money(row[key])
           : ['hire_date', 'work_date', 'start_date', 'end_date', 'review_date'].includes(key) ? shortDate(row[key])

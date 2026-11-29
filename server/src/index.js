@@ -148,7 +148,9 @@ app.use((err,_req,res,_next)=>{
   console.error(err);
   const duplicate=err.code==='ER_DUP_ENTRY';
   const fk=err.code==='ER_ROW_IS_REFERENCED_2'||err.code==='ER_NO_REFERENCED_ROW_2';
-  res.status(duplicate?409:fk?409:500).json({error:duplicate?'A record with that unique value already exists.':fk?'This operation conflicts with a related record. Check its relationships.':'The request could not be completed.'});
+  const check=err.code==='ER_CHECK_CONSTRAINT_VIOLATED';
+  const invalid=err.code==='ER_DATA_TOO_LONG'||err.code==='ER_TRUNCATED_WRONG_VALUE'||err.code==='ER_WRONG_VALUE'||err.code==='ER_DATA_OUT_OF_RANGE';
+  res.status(duplicate||fk?409:check||invalid?400:500).json({error:duplicate?'A record with that unique value already exists.':fk?'This operation conflicts with a related record. Check its relationships.':check?'The submitted values violate a database rule. Check status, salary, date, and rating limits.':invalid?'One or more values have an invalid format or are too long.':'The request could not be completed.'});
 });
 
 const port=Number(process.env.PORT||4000);
